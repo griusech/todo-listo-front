@@ -1,0 +1,12 @@
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[build.environment]
+  VITE_FF_NETLIFY = "true"
+
+# SPA: todas las rutas al index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,404 @@
+/* ---- Hero Carousel (desktop) ---- */
+
+.carousel {
+  position: relative;
+  height: 340px;
+  border-radius: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(255, 122, 0, 0.10);
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.slide_bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Swiper pagination (dots) */
+.carousel :global(.swiper-pagination) {
+  position: absolute !important;
+  bottom: var(--spacing-4) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+.carousel_overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  pointer-events: none;
+}
+
+.carousel_content {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-6);
+  color: var(--color-white);
+}
+
+.carousel_content h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Barrita decorativa */
+.carousel_content h1::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, #FFA94D 100%);
+  margin: 0 auto var(--spacing-5);
+}
+
+.carousel_content .sub {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  line-height: 1.6;
+  margin: var(--spacing-3) 0 0;
+  max-width: 420px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- Swiper pagination (dots) ---- */
+
+.carousel_dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.carousel_dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(1.2);
+}
+
+.carousel_dot_active {
+  background: var(--color-white);
+  cursor: default;
+  transform: scale(1.15);
+}
+
+/* ---- Pause button ---- */
+
+.carousel_pause_btn {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--spacing-4);
+  right: var(--spacing-4);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.carousel_pause_btn:hover {
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--color-white);
+}
+
+/* Play/pause icon toggle (SwiperHero zero-state approach) */
+.icon_play { display: none; }
+.icon_pause { display: block; }
+.paused .icon_play { display: block; }
+.paused .icon_pause { display: none; }
+
+/* ---- Search ---- */
+
+.search {
+  position: relative;
+}
+
+.search_icon {
+  position: absolute;
+  left: var(--spacing-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-neutral-400);
+  pointer-events: none;
+}
+
+.search_input {
+  width: 100%;
+  padding: 14px var(--spacing-4) 14px 44px;
+  border: 2px solid var(--color-neutral-200);
+  border-radius: var(--radius-full);
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  background: var(--color-white);
+}
+
+.search_input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-light);
+}
+
+.search_clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-neutral-200);
+  border: none;
+  border-radius: var(--radius-full);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-neutral-600);
+  transition: all var(--transition-fast);
+}
+
+.search_clear:hover {
+  background: var(--color-neutral-300);
+}
+
+/* ---- Categories horizontal scroll ---- */
+
+.scroll_wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Degradés en los extremos: indican que hay más contenido scrolleable.
+   Se sincronizan con las flechas vía JS (no_left_fade / no_right_fade). */
+.scroll_wrap::before,
+.scroll_wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
+
+.scroll_wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-surface) 0%, transparent 100%);
+}
+
+.scroll_wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-surface) 0%, transparent 100%);
+}
+
+.scroll_wrap.no_left_fade::before,
+.scroll_wrap.no_right_fade::after {
+  opacity: 0;
+}
+
+.row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--spacing-3);
+  overflow-x: auto;
+  padding: var(--spacing-1) 2px var(--spacing-2);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-neutral-200);
+  background: var(--color-white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-neutral-700);
+  transition:
+    box-shadow var(--transition-fast),
+    color var(--transition-fast);
+  padding: 0;
+  line-height: 1;
+}
+
+.arrow:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  color: var(--color-primary);
+}
+
+.arrow:active {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.arrow_left {
+  left: -15px;
+}
+
+.arrow_right {
+  right: -15px;
+}
+
+.arrow_hidden {
+  display: none;
+}
+
+/* ---- Category cards (square, Pedidos Ya style) ---- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  padding: 0;
+  outline: none;
+}
+
+.card_img_wrap {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2.5px solid transparent;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+  background: var(--color-neutral-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card:hover .card_img_wrap {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 20px rgba(255, 122, 0, 0.15);
+}
+
+.card:active .card_img_wrap {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(255, 122, 0, 0.1);
+}
+
+.card_active .card_img_wrap {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card_img {
+  transform: scale(1.08);
+}
+
+.card_emoji {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.card_label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-neutral-700);
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.card:hover .card_label {
+  color: var(--color-neutral-900);
+}
+
+.card_active .card_label {
+  color: var(--color-primary);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 640px) {
+  .carousel {
+    display: none;
+  }
+
+  .search_input {
+    padding: 12px var(--spacing-4) 12px 40px;
+    font-size: 0.9rem;
+  }
+
+  .row {
+    gap: var(--spacing-2);
+    padding: 4px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide_mobile {
+    display: none;
+  }
+}

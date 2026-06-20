@@ -1,0 +1,361 @@
+/* =============================================
+   Bottom Navigation (mobile only)
+   Dark Rounded — fondo #1F2937, puntas
+   redondeadas arriba, edge-to-edge abajo
+   ============================================= */
+
+.bottom_nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: var(--color-neutral-100);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Línea sutil arriba para darle un bisel */
+.bottom_nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 1px;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 64px;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+/* ---- Items ---- */
+
+.nav_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  max-width: 72px;
+  padding: 6px 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-neutral-900);
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 12px;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  position: relative;
+}
+
+.nav_item:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- Active ---- */
+
+.nav_item.active {
+  color: var(--color-primary);
+}
+
+/* Puntito indicador arriba del icono */
+.nav_item.active::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+/* ---- Icon ---- */
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Label ---- */
+
+.label {
+  font-size: 0.55rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 64px;
+  color: inherit;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.nav_item.active .label {
+  opacity: 1;
+  font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: 640px) {
+  .bottom_nav {
+    display: block;
+  }
+}
+
+/* ---- Notification badge on bell icon ---- */
+
+.notif_badge_bottom {
+  position: absolute;
+  top: -4px;
+  right: 16px;
+  min-width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-error);
+  color: var(--color-white);
+  font-size: 0.5rem;
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--radius-full);
+  padding: 0 3px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ---- Notification panel overlay ---- */
+
+.notif_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---- Notification panel (above bottom nav) ---- */
+
+.notif_panel_bottom {
+  position: fixed;
+  bottom: 80px;
+  left: 12px;
+  right: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  max-height: 50vh;
+  background: var(--color-neutral-50);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  z-index: 110;
+  overflow: hidden;
+  animation: panelSlideUp 0.2s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes panelSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notif_panel_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--spacing-4) 12px;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-neutral-200);
+  flex-shrink: 0;
+}
+
+.notif_panel_title {
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+}
+
+.notif_panel_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notif_mark_read {
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+  background: var(--color-neutral-100);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notif_mark_read svg {
+  color: var(--color-accent);
+}
+
+.notif_clear_read {
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-500);
+  background: transparent;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.notif_clear_read:hover {
+  color: var(--color-primary-alt);
+  border-color: var(--color-primary-alt);
+  background: var(--color-primary-alt-light);
+}
+
+.notif_empty {
+  padding: 32px var(--spacing-4);
+  text-align: center;
+  color: var(--color-neutral-400);
+  font-size: 0.85rem;
+  background: var(--color-white);
+}
+
+.notif_list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--color-white);
+  flex: 1;
+}
+
+.notif_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px var(--spacing-4);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-neutral-100);
+  transition: background var(--transition-fast);
+  position: relative;
+}
+
+.notif_item:last-child {
+  border-bottom: none;
+}
+
+.notif_item:active {
+  background: var(--color-neutral-50);
+}
+
+.notif_item_unread {
+  background: var(--color-primary-light);
+}
+
+.notif_item_unread:active {
+  background: #ffe8cc;
+}
+
+.notif_item_badge {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.notif_item_dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  display: block;
+}
+
+.notif_item_dot[data-status="en_preparacion"] {
+  background: var(--color-accent);
+  box-shadow: 0 0 6px rgba(8, 145, 178, 0.4);
+}
+
+.notif_item_dot[data-status="listo"] {
+  background: var(--color-success);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);
+}
+
+.notif_item_content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.notif_item_business {
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+}
+
+.notif_item_status {
+  font-size: 0.78rem;
+  color: var(--color-neutral-500);
+}
+
+.notif_unread_indicator {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  margin-top: 6px;
+}
+
+@media (max-width: 380px) {
+  .nav_item {
+    max-width: 60px;
+    padding: 4px 2px;
+  }
+
+  .label {
+    font-size: 0.5rem;
+    max-width: 52px;
+  }
+}

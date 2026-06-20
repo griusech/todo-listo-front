@@ -1,0 +1,25 @@
+.no_results {
+  text-align: center;
+  padding: var(--spacing-12) var(--spacing-6);
+}
+
+.no_results p {
+  color: var(--color-neutral-500);
+  margin-bottom: var(--spacing-4);
+}
+
+.reset {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-bold);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.reset:hover {
+  background: var(--color-primary-hover);
+}

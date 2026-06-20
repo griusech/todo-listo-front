@@ -1,0 +1,126 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  font-weight: var(--font-weight-bold);
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-fast),
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast),
+              opacity var(--transition-fast);
+  position: relative;
+  line-height: 1.2;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- Sizes ---- */
+.sm {
+  font-size: 0.8rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+}
+
+.md {
+  font-size: 0.95rem;
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--radius-full);
+}
+
+.lg {
+  font-size: 1.05rem;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-full);
+}
+
+/* ---- Variants ---- */
+.primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-neutral-700);
+  border: 1.5px solid var(--color-neutral-300);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--color-neutral-400);
+  background: var(--color-neutral-50);
+}
+
+.danger {
+  background: var(--color-error);
+  color: var(--color-white);
+}
+
+.danger:hover:not(:disabled) {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-neutral-500);
+  border-radius: var(--radius-md);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-700);
+}
+
+.icon {
+  background: transparent;
+  color: var(--color-neutral-500);
+  padding: var(--spacing-2);
+  border-radius: var(--radius-md);
+  gap: 0;
+}
+
+.icon:hover:not(:disabled) {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-700);
+}
+
+/* ---- Loading ---- */
+.loading {
+  pointer-events: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  position: absolute;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.label_hidden {
+  visibility: hidden;
+}
